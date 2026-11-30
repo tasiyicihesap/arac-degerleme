@@ -19,6 +19,33 @@ async function gorselSun(req, env, yol) {
   return new Response(new Blob(parcalar), { headers: { 'Content-Type': g.mime, 'Cache-Control': 'public, max-age=86400', 'X-Content-Type-Options': 'nosniff' } });
 }
 
+// Reklam medyası: tarayıcıda (Gemini vb.) üretilen reklam görsellerinin geçici deposu.
+// POST (anahtarlı) ile kaydedilir, GET /reklam-medya/<ad> ile her yerden (CORS açık) okunur.
+const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' };
+async function reklamMedya(req, env, yol) {
+  if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
+  const D = await db(env);
+  await D.prepare('CREATE TABLE IF NOT EXISTS reklam_medya (ad TEXT PRIMARY KEY, mime TEXT, veri BLOB, tarih TEXT)').run();
+  if (req.method === 'POST') {
+    let g; try { g = JSON.parse(await req.text()); } catch { return new Response(JSON.stringify({ hata: 'geçersiz' }), { status: 400, headers: CORS }); }
+    const k = await D.prepare("SELECT v FROM ayarlar WHERE k = '_medya_anahtar'").first();
+    if (!k || !k.v || g.anahtar !== k.v) return new Response(JSON.stringify({ hata: 'anahtar' }), { status: 403, headers: CORS });
+    const ad = str(g.ad).toLowerCase().replace(/[^a-z0-9.-]/g, '-').slice(0, 80);
+    const bin = Uint8Array.from(atob(str(g.veri).replace(/^data:[^,]+,/, '')), (c) => c.charCodeAt(0));
+    if (!ad || bin.length < 100 || bin.length > 1900000) return new Response(JSON.stringify({ hata: 'boyut/ad' }), { status: 400, headers: CORS });
+    await D.prepare('INSERT OR REPLACE INTO reklam_medya(ad, mime, veri, tarih) VALUES(?, ?, ?, ?)').bind(ad, str(g.mime) || 'image/jpeg', bin, simdi()).run();
+    return new Response(JSON.stringify({ ok: 1, ad, boyut: bin.length, url: '/reklam-medya/' + ad }), { headers: { ...CORS, 'Content-Type': 'application/json' } });
+  }
+  const ad = decodeURIComponent(yol.slice('/reklam-medya/'.length));
+  if (!ad) {
+    const { results } = await D.prepare('SELECT ad, mime, length(veri) boyut, tarih FROM reklam_medya ORDER BY tarih DESC').all();
+    return new Response(JSON.stringify(results), { headers: { ...CORS, 'Content-Type': 'application/json' } });
+  }
+  const m = await D.prepare('SELECT mime, veri FROM reklam_medya WHERE ad = ?').bind(ad).first();
+  if (!m) return new Response('Bulunamadı', { status: 404, headers: CORS });
+  return new Response(new Uint8Array(m.veri), { headers: { ...CORS, 'Content-Type': m.mime, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
+}
+
 export default {
   async fetch(req, env, ctx) {
     const yol = new URL(req.url).pathname;
@@ -26,6 +53,7 @@ export default {
       if (yol === '/api.php') return await siteApi(req, env, ctx);
       if (yol === '/yonetim/api.php') return await yonetimApi(req, env);
       if (yol.startsWith('/yuklemeler/')) return await gorselSun(req, env, yol);
+      if (yol === '/reklam-medya' || yol.startsWith('/reklam-medya/')) return await reklamMedya(req, env, yol);
       if (yol === '/sitemap.xml' || yol === '/arac-degerleme' || yol.startsWith('/arac-degerleme/') || yol === '/rehber' || yol.startsWith('/rehber/') || yol === '/noter-masrafi-hesaplama' || yol === '/noter-masrafi-hesaplama/' || yol === '/hesaplamalar' || yol === '/hesaplamalar/' || yol === '/gizlilik' || yol === '/gizlilik/' || ARAC_SLUGLAR.includes(yol.replace(/^\/|\/$/g, ''))) return await seoSayfa(req, env, ctx, () => db(env), yol);
     } catch (e) {
       console.error(e);

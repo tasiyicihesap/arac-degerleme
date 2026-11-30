@@ -9,3 +9,6 @@
   Cache-Control: public, max-age=0, must-revalidate
 /yonetim/*
   Cache-Control: no-cache
+
+/assets/logo-*
+  Access-Control-Allow-Origin: *
