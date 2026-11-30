@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>OTOKABUL · Reklam medyası alıcı</title>
+<style>body{font:15px system-ui;background:#111827;color:#e5e7eb;padding:24px}b{color:#ff5c20}</style></head>
+<body><h3>OTOKABUL <b>reklam medyası alıcı</b></h3><div id="d">Bekleniyor…</div>
+<script>
+// Başka bir sekmeden (ör. Gemini) postMessage ile gönderilen görseli /reklam-medya deposuna kaydeder.
+var d = document.getElementById('d');
+window.addEventListener('message', function (e) {
+  var g = e.data;
+  if (!g || g.tur !== 'otk-medya') return;
+  d.textContent = 'Kaydediliyor: ' + g.ad + ' …';
+  fetch('/reklam-medya', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ anahtar: g.anahtar, ad: g.ad, mime: g.mime, veri: g.veri }) })
+    .then(function (r) { return r.json(); })
+    .then(function (j) { d.textContent = JSON.stringify(j); try { e.source.postMessage({ tur: 'otk-medya-ok', sonuc: j }, '*'); } catch (x) {} })
+    .catch(function (x) { d.textContent = 'Hata: ' + x.message; });
+});
+if (window.opener) window.opener.postMessage({ tur: 'otk-medya-hazir' }, '*');
+</script></body></html>
