@@ -152,6 +152,11 @@ export async function kopru(req, D) {
   if (islem === 'nabiz') { await kopruNabiz(D); return json({ ok: 1 }); }
   if (islem === 'mesaj_al') return json(await mesajAl(D, await ayarlar(D)));
   if (islem === 'mesaj_sonuc' && id) { await mesajSonuc(D, id, q('s'), q('not')); return json({ ok: 1 }); }
+  // gruplara bilgilendirme duyurusu (eklentide talep gibi görünür; kimliği eksi sayı)
+  if ((islem === 'onay' || islem === 'iade') && id < 0) {
+    await D.prepare('UPDATE duyurular SET durum = ? WHERE id = ?').bind(islem === 'onay' ? 'gönderildi ' + simdi() : '', -id).run();
+    return json({ ok: 1 });
+  }
   if (islem === 'onay' && id) {
     await D.prepare("UPDATE talepler SET grup_durum = ?, acil = CASE WHEN acil IN (1, 3) THEN 2 ELSE acil END, grup_tam = CASE WHEN grup_tam = 2 THEN 1 ELSE grup_tam END WHERE id = ?").bind('gönderildi ' + simdi(), id).run();
     return json({ ok: 1 });
@@ -182,10 +187,12 @@ export async function kopru(req, D) {
     const { results: fl } = await D.prepare(`SELECT id, talep_id FROM talep_foto WHERE talep_id IN (${results.map(() => '?').join(',')}) ORDER BY id`).bind(...results.map((t) => t.id)).all();
     for (const f of fl) (fotolar[f.talep_id] = fotolar[f.talep_id] || []).push(int(f.id));
   }
-  return json({ talepler: results.map((t) => {
+  const { results: du } = await D.prepare(`UPDATE duyurular SET durum = 'alındı ' || ?1 WHERE id IN (SELECT id FROM duyurular WHERE durum = '' OR (durum LIKE 'alındı %' AND substr(durum, 8) < ?2) ORDER BY id LIMIT 3) RETURNING id, tam, kisa`).bind(simd, zaman).all().catch(() => ({ results: [] }));
+  du.sort((x, y) => x.id - y.id);
+  return json({ talepler: du.map((d) => ({ id: -int(d.id), tam: str(d.tam), kisa: str(d.kisa) || str(d.tam), fotolar: [] })).concat(results.map((t) => {
     const detay = (str(t.kabul_tarih) !== '' || int(t.acil) > 0);
     if (!detay) { const o = ozetMesaj(t); return { id: int(t.id), tam: o, kisa: o, fotolar: [] }; }
     // acil uyarısı, detaylı bildirim daha önce gittiyse fotoğrafsız tekrar gönderilir
     return { id: int(t.id), tam: tamMesaj(t), kisa: kisaMesaj(t), fotolar: int(t.acil) === 1 && int(t.grup_tam) === 1 ? [] : fotolar[t.id] || [] };
-  }) });
+  })) });
 }
