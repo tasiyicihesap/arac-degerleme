@@ -15,7 +15,7 @@ const hizmetIlleri = (A) => str(A.hizmet_illeri).split(',').map((x) => x.trim())
 import { epostaGonder, anlikBildir } from './bildirim.js';
 
 // Sık okunan, nadiren değişen cevaplar bellekte ve Cloudflare önbelleğinde tutulur (ücretsiz plandaki günlük okuma kotası için)
-const ONBELLEK_SURE = { yorumlar: 120, firma: 60, metinler: 60, site_gorselleri: 60, markalar: 600, markayillar: 600, yilmodeller: 600, secenekler: 600, modeller: 600, yillar: 600, versiyonlar: 600 };
+const ONBELLEK_SURE = { reklam_kimlik: 300, yorumlar: 120, firma: 60, metinler: 60, site_gorselleri: 60, markalar: 600, markayillar: 600, yilmodeller: 600, secenekler: 600, modeller: 600, yillar: 600, versiyonlar: 600 };
 const bellek = new Map();
 
 export async function siteApi(req, env, ctx) {
@@ -51,6 +51,10 @@ async function siteApiIc(req, env, ctx) {
       const A = await ayarlar(D);
       return json({ ad: A.firma_adi, alt: A.firma_alt, telefon: A.telefon, whatsapp: A.whatsapp, eposta: A.eposta, adres: A.adres, teklif_goster: A.teklif_goster === '1', iller: hizmetIlleri(A),
         donanimlar: donanimlar(A).map((d) => ({ ad: d.ad, kosul: d.kosul })) });
+    }
+    case 'reklam_kimlik': { // reklam.js için; yalnızca herkese açık kimlikler (gizli bilgi yok)
+      const A = await ayarlar(D); const t = (k, re) => { const v = str(A[k]).trim(); return re.test(v) ? v : ''; };
+      return json({ gads: t('reklam_gads', /^AW-\d{6,15}$/), gads_teklif: t('reklam_gads_teklif', /^[\w-]{4,40}$/), gads_randevu: t('reklam_gads_randevu', /^[\w-]{4,40}$/), gads_iletisim: t('reklam_gads_iletisim', /^[\w-]{4,40}$/), meta: t('reklam_meta', /^\d{10,20}$/), tiktok: t('reklam_tiktok', /^[A-Z0-9]{10,30}$/) });
     }
     case 'rehber_son': return json([...YAZILAR].sort((a, b) => (a.tarih < b.tarih ? 1 : -1)).slice(0, 3).map((y) => ({ slug: y.slug, baslik: y.baslik, ozet: y.ozet, tarih: y.tarih })), 200, { 'Cache-Control': 'public, max-age=600' });
     case 'satistaki': { // sahibinden mağazalarımızdaki satıştaki araçlar

@@ -26,7 +26,7 @@ export default {
       if (yol === '/api.php') return await siteApi(req, env, ctx);
       if (yol === '/yonetim/api.php') return await yonetimApi(req, env);
       if (yol.startsWith('/yuklemeler/')) return await gorselSun(req, env, yol);
-      if (yol === '/sitemap.xml' || yol === '/arac-degerleme' || yol.startsWith('/arac-degerleme/') || yol === '/rehber' || yol.startsWith('/rehber/') || yol === '/noter-masrafi-hesaplama' || yol === '/noter-masrafi-hesaplama/' || yol === '/hesaplamalar' || yol === '/hesaplamalar/' || ARAC_SLUGLAR.includes(yol.replace(/^\/|\/$/g, ''))) return await seoSayfa(req, env, ctx, () => db(env), yol);
+      if (yol === '/sitemap.xml' || yol === '/arac-degerleme' || yol.startsWith('/arac-degerleme/') || yol === '/rehber' || yol.startsWith('/rehber/') || yol === '/noter-masrafi-hesaplama' || yol === '/noter-masrafi-hesaplama/' || yol === '/hesaplamalar' || yol === '/hesaplamalar/' || yol === '/gizlilik' || yol === '/gizlilik/' || ARAC_SLUGLAR.includes(yol.replace(/^\/|\/$/g, ''))) return await seoSayfa(req, env, ctx, () => db(env), yol);
     } catch (e) {
       console.error(e);
       return json({ hata: 'Sunucu hatası: ' + (e && e.message ? e.message : e) }, 500);

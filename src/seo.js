@@ -86,9 +86,10 @@ ${govde}
   <div><h4>Rehber</h4><a href="/rehber/">Araç satış rehberi</a><a href="/arac-degerleme/">Marka marka araç değerleme</a><a href="/#fiyat">Fiyat nasıl belirleniyor?</a><a href="/#sss">Sık sorulanlar</a></div>
   <div><h4>Hesaplamalar</h4>${ARACLAR.slice(0, 6).map((a) => `<a href="/${a.slug}/">${h(a.ad)}</a>`).join('')}<a href="/hesaplamalar/">Tüm hesaplamalar →</a></div>
   <div><h4>İletişim</h4><a href="tel:${ILETISIM.telLink}">☎ ${ILETISIM.tel}</a><a href="https://wa.me/${ILETISIM.wa}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:${ILETISIM.eposta}">${ILETISIM.eposta}</a><span>${ILETISIM.adres}</span></div>
-</div><div class="kap alt-son"><span>© ${buYil()} <b>OTOKABUL</b>.COM.TR · Tüm hakları saklıdır.</span><span>otokabul.com.tr</span></div></footer>
+</div><div class="kap alt-son"><span>© ${buYil()} <b>OTOKABUL</b>.COM.TR · Tüm hakları saklıdır.</span><span><a href="/gizlilik/">Gizlilik ve çerezler</a> · <a href="#" onclick="window.OTK_CEREZ&&OTK_CEREZ();return false">Çerez tercihleri</a></span></div></footer>
 <a class="wa-sabit" href="https://wa.me/${ILETISIM.wa}?text=${encodeURIComponent('Merhaba, aracımı satmak istiyorum.')}" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg></a>
 <script src="/assets/iz.js?v=1117za" defer></script>
+<script src="/assets/reklam.js?v=1130a" defer></script>
 </body>
 </html>`;
 }
@@ -210,10 +211,35 @@ function hesaplamalarSayfa() {
 }
 
 
+function gizlilikSayfa() {
+  const govde = `<section class="rh-bas"><h1>Gizlilik, KVKK aydınlatma ve çerez politikası</h1><p>OTOKABUL olarak, www.otokabul.com.tr üzerinden ve WhatsApp hattımız aracılığıyla bizimle paylaştığın kişisel verileri 6698 sayılı Kişisel Verilerin Korunması Kanunu'na (KVKK) uygun olarak işliyoruz. Bu sayfa, hangi verileri neden işlediğimizi ve haklarını özetler.</p></section>
+<article class="rh-yazi">
+<h2>Veri sorumlusu</h2>
+<p>OTOKABUL · Yukarı Dudullu Mah. Göztepe Cad. 55-61A, Ümraniye / İstanbul · Telefon: 0541 867 34 78 · E-posta: <a href="mailto:bilgi@otokabul.com.tr">bilgi@otokabul.com.tr</a></p>
+<h2>Hangi verileri işliyoruz?</h2>
+<ul><li><b>Kimlik ve iletişim:</b> adın, telefon numaran, bulunduğun il.</li><li><b>Araç bilgileri:</b> marka, model, yıl, kilometre, renk, hasar ve tramer bilgisi, yüklediğin fotoğraflar.</li><li><b>İşlem bilgileri:</b> ön teklif, randevu ve mesaj kayıtları, WhatsApp yazışmaları.</li><li><b>Kullanım bilgileri:</b> sayfa ziyaretleri, cihaz ve tarayıcı türü, yaklaşık şehir; reklam çerezlerine izin verdiysen reklam ölçüm verileri.</li></ul>
+<h2>Hangi amaçlarla?</h2>
+<ul><li>Aracın için ön teklif hazırlamak, ekspertiz ve satış sürecini yürütmek.</li><li>Telefon numaranı doğrulamak ve seninle WhatsApp üzerinden iletişim kurmak (teklif, randevu, hatırlatma).</li><li>Siteyi geliştirmek, güvenliğini sağlamak ve kötüye kullanımı önlemek.</li><li>İzin verdiysen reklamlarımızın etkisini ölçmek.</li></ul>
+<h2>Hukuki sebepler</h2>
+<p>Verilerin; bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması, hukuki yükümlülüklerimiz, meşru menfaatimiz ve gereken durumlarda açık rızan hukuki sebeplerine dayanılarak işlenir (KVKK m.5).</p>
+<h2>Kimlere aktarılır?</h2>
+<p>Veriler satmayız. Hizmetin yürütülmesi için yalnızca gerekli ölçüde; barındırma ve altyapı hizmeti aldığımız firmalara (yurt dışında sunucuları bulunabilir), iletişim için WhatsApp'a, iznin varsa reklam ölçüm hizmetlerine (Google, Meta, TikTok) ve yasal zorunluluk hâlinde yetkili kurumlara aktarılabilir.</p>
+<h2>Ne kadar süre saklanır?</h2>
+<p>Teklif talepleri ve fotoğraflar, işlemin gerektirdiği ve yasal yükümlülüklerin öngördüğü süre boyunca saklanır; süresi dolan kayıtlar silinir veya anonim hâle getirilir.</p>
+<h2>Çerezler</h2>
+<p>Sitenin çalışması için gerekli tarayıcı kayıtları (örneğin doldurduğun formun yarım kalmaması) her zaman kullanılır. Google Ads, Meta (Facebook/Instagram) ve TikTok ölçüm kodları ise <b>yalnızca çerez şeridinde "Kabul et" dersen</b> yüklenir. Tercihini dilediğin an sayfa altındaki <a href="#" onclick="window.OTK_CEREZ&&OTK_CEREZ();return false">Çerez tercihleri</a> bağlantısından değiştirebilirsin.</p>
+<h2>Hakların</h2>
+<p>KVKK m.11 uyarınca verilerinin işlenip işlenmediğini öğrenme, bilgi isteme, düzeltilmesini veya silinmesini isteme, aktarıldığı tarafları öğrenme ve itiraz etme haklarına sahipsin. Başvurunu <a href="mailto:bilgi@otokabul.com.tr">bilgi@otokabul.com.tr</a> adresine yazılı olarak iletebilirsin; en geç 30 gün içinde yanıtlarız.</p>
+<p class="rh-not">Otomatik WhatsApp bilgilendirmelerini almak istemezsen mesajımıza <b>DUR</b> yazman yeterli.</p>
+</article>`;
+  return sayfa({ baslik: 'Gizlilik, KVKK ve Çerez Politikası | OTOKABUL', aciklama: 'OTOKABUL kişisel verilerini KVKK\'ya uygun işler: hangi veriler, hangi amaçla, kimlere aktarılır, çerezler ve hakların.', yol: '/gizlilik/', kirinti: [['Ana sayfa', '/'], ['Gizlilik', '/gizlilik/']], govde });
+}
+
 function siteHaritasi(v) {
   const bugun = new Date().toISOString().slice(0, 10);
   const u = [[SITE + '/', '1.0'], [SITE + '/arac-degerleme/', '0.8']];
   u.push([SITE + '/hesaplamalar/', '0.8']); for (const a of ARACLAR) u.push([`${SITE}/${a.slug}/`, '0.7']);
+  u.push([SITE + '/gizlilik/', '0.3']);
   u.push([SITE + '/rehber/', '0.7']); for (const y of YAZILAR) u.push([`${SITE}/rehber/${y.slug}/`, '0.7']);
   for (const m of v) { u.push([`${SITE}/arac-degerleme/${m.slug}/`, '0.7']); for (const x of m.liste) u.push([`${SITE}/arac-degerleme/${m.slug}/${x.slug}/`, '0.6']); }
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${u.map(([l, p]) => `<url><loc>${l}</loc><lastmod>${bugun}</lastmod><priority>${p}</priority></url>`).join('\n')}\n</urlset>\n`;
@@ -224,15 +250,16 @@ const bulunamadi = () => new Response(sayfa({ baslik: 'Sayfa bulunamadı | OTOKA
 export async function seoSayfa(req, env, ctx, dbAl, yol) {
   const url = new URL(req.url);
   // sonda / olmayan adresleri tek biçime getir
-  const aracYol = (y) => y === '/hesaplamalar' || ARAC_SLUGLAR.includes(y.replace(/^\/|\/$/g, ''));
+  const aracYol = (y) => y === '/hesaplamalar' || y === '/gizlilik' || ARAC_SLUGLAR.includes(y.replace(/^\/|\/$/g, ''));
   if ((yol.startsWith('/arac-degerleme') || yol.startsWith('/rehber') || aracYol(yol)) && !yol.endsWith('/')) return Response.redirect(url.origin + yol + '/' + url.search, 301);
   if (yol.startsWith('/noter-masrafi-hesaplama')) return Response.redirect(url.origin + '/', 301); // sayfa kaldırıldı
-  const anahtar = SITE + yol + '?s=17'; // sürüm: içerik değişince artır
+  const anahtar = SITE + yol + '?s=18'; // sürüm: içerik değişince artır
   const cache = typeof caches !== 'undefined' ? caches.default : null;
   if (cache) { try { const c = await cache.match(anahtar); if (c) return c; } catch (e) {} }
   let govde, tur = 'text/html; charset=utf-8';
   // rehber yazıları veritabanına hiç dokunmaz
-  if (yol === '/mtv-hesaplama/') govde = mtvSayfa();
+  if (yol === '/gizlilik/') govde = gizlilikSayfa();
+  else if (yol === '/mtv-hesaplama/') govde = mtvSayfa();
   else if (yol === '/hesaplamalar/') govde = hesaplamalarSayfa();
   else if (aracSayfaVeri(yol.replace(/^\/|\/$/g, ''))) govde = aracSayfa(yol.replace(/^\/|\/$/g, ''));
   else if (yol.startsWith('/rehber/')) {

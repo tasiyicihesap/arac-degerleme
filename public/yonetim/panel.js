@@ -1092,6 +1092,7 @@
     ['Bildirimler', [['bildirim_eposta', 'Bildirim e-postası', 'Mesajlar ve talepler buraya gelir; Cloudflare\'de doğrulanmış adres olmalı'], ['tg_token', 'Telegram bot anahtarı', 'Sağdaki "Telegram bildirimleri" kutusundaki adımlarla alınır'], ['wa_bildirim_tel', 'WhatsApp bildirim numarası', '90 ile, ör. 905418673478'],
       ['wa_bildirim_anahtar', 'WhatsApp bildirim anahtarı (CallMeBot)', 'Aşağıdaki kutudaki adımlarla alınır'], ['bildirim_talep', 'Yeni teklif talebinde de bildir', '1 = evet, 0 = hayır']]],
     ['Değerleme sınırı', [['sorgu_gunluk', 'Bir numara günde en fazla kaç değerleme yapabilir'], ['sorgu_muaf', 'Sınırsız numaralar', 'Virgülle ayır, ör. 05011763994. 3 gün peş peşe değerleme yapan numara sırayla 3 gün, 1 hafta, 10 gün bekletilir']]],
+    ['Reklam ölçümü', [['reklam_gads', 'Google Ads etiket kimliği', 'AW-1234567890 biçiminde; boşsa Google kodu yüklenmez'], ['reklam_gads_teklif', 'Google dönüşüm etiketi: teklif alındı', 'Google Ads → Dönüşümler → etiket (send_to\'daki / sonrası)'], ['reklam_gads_randevu', 'Google dönüşüm etiketi: randevu'], ['reklam_gads_iletisim', 'Google dönüşüm etiketi: WhatsApp / telefon'], ['reklam_meta', 'Meta (Facebook/Instagram) piksel kimliği', 'Yalnızca rakam'], ['reklam_tiktok', 'TikTok piksel kimliği']]],
     ['Robot', [['robot_url', 'AraçRadar veri adresi'], ['robot_min_adet', 'En az ilan sayısı'], ['robot_oto', 'Panel açılınca otomatik tara', '1 = son tarama 24 saatten eskiyse tara ve kaydet']]]
   ];
   // ---------- site içeriği: metinler, donanım listesi, görseller ----------

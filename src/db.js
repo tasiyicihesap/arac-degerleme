@@ -30,6 +30,8 @@ export const VARSAYILAN_AYARLAR = {
   robot_url: 'https://raw.githubusercontent.com/tasiyicihesap/aracradar/main/data/meta.json',
   robot_min_adet: '3',
   robot_oto: '1',
+  // reklam ölçümü (boşsa sitede hiçbir reklam kodu ve çerez şeridi çıkmaz)
+  reklam_gads: '', reklam_gads_teklif: '', reklam_gads_randevu: '', reklam_gads_iletisim: '', reklam_meta: '', reklam_tiktok: '',
   kasko_katsayi: '',
   versiyon_sinir: '35',
   kasko_kaynak: '',
