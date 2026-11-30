@@ -1,5 +1,6 @@
 // OTOKABUL — yönetim paneli API'si (eski yonetim/api.php)
 import { kopruCanli } from './dogrula.js';
+import { medyaTablo } from './medya.js';
 import { driveAyar, driveGonder, driveYedekle } from './drive.js';
 import {
   db, R, ayarlar, ayarKaydet, gizliAyar, simdi, bugun, buYil, buAy, int, flt, str, kes, yuvar, nf, VARSAYILAN_AYARLAR,
@@ -461,6 +462,27 @@ export async function yonetimApi(req, env) {
     case 'mesajlar': {
       const { results } = await D.prepare('SELECT id, tarih, kaynak, ad, tel, eposta, konu, mesaj, okundu, eposta_durum, wa_durum FROM mesajlar ORDER BY id DESC LIMIT 500').all();
       return json(results);
+    }
+    // --- reklam medyası (afişler): onay, arşiv ---
+    case 'medya_liste': {
+      await medyaTablo(D);
+      const ay = simdi().slice(0, 7);
+      const { results } = await D.prepare(`SELECT ad, mime, length(veri) boyut, tarih, aciklama, onay, arsiv,
+        CASE WHEN arsiv = 1 THEN 1 WHEN arsiv = 2 THEN 0 WHEN substr(tarih, 1, 7) < ? THEN 1 ELSE 0 END arsivde
+        FROM reklam_medya ORDER BY tarih DESC LIMIT 1000`).bind(ay).all();
+      return json(results);
+    }
+    case 'medya_guncelle': { // onay: bekliyor|onayli|red ; arsiv: 0|1|2 ; aciklama
+      const g = await girdi(); await medyaTablo(D);
+      if (g.onay !== undefined) { if (!['bekliyor', 'onayli', 'red'].includes(g.onay)) return json({ hata: 'geçersiz' }, 400); await D.prepare('UPDATE reklam_medya SET onay = ? WHERE ad = ?').bind(g.onay, str(g.ad)).run(); }
+      if (g.arsiv !== undefined) await D.prepare('UPDATE reklam_medya SET arsiv = ? WHERE ad = ?').bind([0, 1, 2].includes(+g.arsiv) ? +g.arsiv : 0, str(g.ad)).run();
+      if (g.aciklama !== undefined) await D.prepare('UPDATE reklam_medya SET aciklama = ? WHERE ad = ?').bind(kes(str(g.aciklama).trim(), 300), str(g.ad)).run();
+      return json({ ok: 1 });
+    }
+    case 'medya_sil': {
+      const g = await girdi(); await medyaTablo(D);
+      await D.prepare('DELETE FROM reklam_medya WHERE ad = ?').bind(str(g.ad)).run();
+      return json({ ok: 1 });
     }
     case 'yorumlar_panel': {
       const { results } = await D.prepare('SELECT * FROM yorumlar ORDER BY id DESC LIMIT 300').all();

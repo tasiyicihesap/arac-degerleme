@@ -79,7 +79,7 @@
   });
 
   // ---------- gezinme ----------
-  var SAYFALAR = { ozet: cizOzet, talepler: cizTalepler, mesajlar: cizMesajlar, yorumlar: cizYorumlar, istatistik: cizIstatistik, rehber: cizRehber, fiyatlar: cizFiyatlar, toplu: cizToplu, robot: cizRobot, katalog: cizKatalog, icerik: cizIcerik, ayarlar: cizAyarlar };
+  var SAYFALAR = { ozet: cizOzet, talepler: cizTalepler, mesajlar: cizMesajlar, yorumlar: cizYorumlar, medya: cizMedya, istatistik: cizIstatistik, rehber: cizRehber, fiyatlar: cizFiyatlar, toplu: cizToplu, robot: cizRobot, katalog: cizKatalog, icerik: cizIcerik, ayarlar: cizAyarlar };
   var markaListesi = [];
   function sayfa(ad, veri) {
     $$('#menu a').forEach(function (a) { a.classList.toggle('aktif', a.dataset.s === ad); });
@@ -310,6 +310,64 @@
     };
     var yukle = function () { api('yorumlar_panel').then(function (l) { liste = l; ciz(); rozetGuncelle(); }); };
     $('#yFiltre', k).onchange = ciz;
+    yukle();
+  }
+  // ---------- REKLAM MEDYASI (afişler; onay + aylık otomatik arşiv) ----------
+  function cizMedya(k) {
+    k.innerHTML = '<h1 class="bas">🎨 Reklam Afişleri</h1><p class="bas-alt">Reklamlar için hazırlanan afiş ve görseller. Hiçbiri sizin <b>onayınız</b> olmadan reklama konmaz. Her ayın görselleri ay bitince otomatik olarak <b>arşive</b> geçer; arşivdekiler ay ay klasörlenir.</p>' +
+      '<div class="satirlar"><select class="girdi" id="mdFiltre"><option value="">Tümü</option><option value="bekliyor">Onay bekleyenler</option><option value="onayli">Onaylananlar</option><option value="red">Reddedilenler</option></select>' +
+      '<label class="soluk" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="mdArsiv"> Arşivdekileri de dahil et</label>' +
+      '<button class="btn" id="mdSadeceArsiv">📁 Sadece arşiv</button><span class="soluk" id="mdSay"></span></div><div id="mdListe">Yükleniyor…</div>';
+    var liste = [], sadeceArsiv = false;
+    var ON = { bekliyor: '<span class="rozet Yeni">onay bekliyor</span>', onayli: '<b style="color:#16a34a">✓ onaylandı</b>', red: '<span class="soluk">reddedildi</span>' };
+    var kb = function (n) { return n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB'; };
+    var kart = function (m) {
+      var u = '/reklam-medya/' + encodeURIComponent(m.ad);
+      return '<div class="kutu" data-ad="' + esc(m.ad) + '" style="width:260px;display:inline-block;vertical-align:top;margin:0 12px 12px 0">' +
+        '<a href="' + u + '" target="_blank"><img src="' + u + '" loading="lazy" style="width:100%;border-radius:8px;background:#111;display:block" alt=""></a>' +
+        '<div style="margin:8px 0 4px"><b style="font-size:13px;word-break:break-all">' + esc(m.ad) + '</b></div>' +
+        '<div class="soluk" style="font-size:12px">' + esc(String(m.tarih).slice(0, 16)) + ' · ' + kb(+m.boyut) + (+m.arsivde ? ' · 📁 arşivde' : '') + '</div>' +
+        '<div style="margin:6px 0">' + (ON[m.onay] || '') + '</div>' +
+        '<input class="girdi md-not" placeholder="Not / açıklama" value="' + esc(m.aciklama || '') + '" style="width:100%;margin-bottom:6px">' +
+        '<div class="satirlar" style="gap:4px">' + (m.onay !== 'onayli' ? '<button class="btn ana kucuk" data-is="onayli">✓ Onayla</button>' : '') + (m.onay !== 'red' ? '<button class="btn kucuk" data-is="red">Reddet</button>' : '') +
+        '<a class="btn kucuk" href="' + u + '" download="' + esc(m.ad) + '">⬇ İndir</a>' +
+        (+m.arsivde ? '<button class="btn kucuk" data-is="geri">Arşivden çıkar</button>' : '<button class="btn kucuk" data-is="arsiv">Arşive al</button>') +
+        '<button class="btn kucuk" data-is="not">Notu kaydet</button><button class="btn kirmizi kucuk" data-is="sil">Sil</button></div></div>';
+    };
+    var ciz = function () {
+      var f = $('#mdFiltre', k).value, ar = $('#mdArsiv', k).checked;
+      var l = liste.filter(function (m) {
+        if (f && m.onay !== f) return false;
+        if (sadeceArsiv) return +m.arsivde === 1;
+        return ar || !+m.arsivde;
+      });
+      $('#mdSay', k).textContent = l.length + ' görsel';
+      $('#mdSadeceArsiv', k).classList.toggle('ana', sadeceArsiv);
+      if (!l.length) { $('#mdListe', k).innerHTML = '<p class="soluk">Bu listede görsel yok.</p>'; return; }
+      var aktif = l.filter(function (m) { return !+m.arsivde; }), ars = l.filter(function (m) { return +m.arsivde; });
+      var h = aktif.length ? '<h3>Bu ay / aktif</h3>' + aktif.map(kart).join('') : '';
+      var aylar = {}; ars.forEach(function (m) { var a = String(m.tarih).slice(0, 7); (aylar[a] = aylar[a] || []).push(m); });
+      Object.keys(aylar).sort().reverse().forEach(function (a) { h += '<h3>📁 ' + a + ' arşivi (' + aylar[a].length + ')</h3>' + aylar[a].map(kart).join(''); });
+      $('#mdListe', k).innerHTML = h;
+      $$('[data-ad]', k).forEach(function (kt) {
+        var ad = kt.dataset.ad;
+        $$('button[data-is]', kt).forEach(function (b) {
+          b.onclick = function () {
+            var is = b.dataset.is, g = { ad: ad };
+            if (is === 'sil') { if (!confirm(ad + ' kalıcı olarak silinsin mi?')) return; api('medya_sil', g).then(function () { bildir('Silindi'); yukle(); }); return; }
+            if (is === 'onayli' || is === 'red') g.onay = is;
+            if (is === 'arsiv') g.arsiv = 1;
+            if (is === 'geri') g.arsiv = 2;
+            if (is === 'not') g.aciklama = $('.md-not', kt).value;
+            api('medya_guncelle', g).then(function () { bildir(is === 'onayli' ? 'Onaylandı' : is === 'red' ? 'Reddedildi' : is === 'not' ? 'Not kaydedildi' : 'Güncellendi'); yukle(); });
+          };
+        });
+      });
+    };
+    var yukle = function () { api('medya_liste').then(function (l) { liste = l; ciz(); }); };
+    $('#mdFiltre', k).onchange = ciz;
+    $('#mdArsiv', k).onchange = function () { sadeceArsiv = false; ciz(); };
+    $('#mdSadeceArsiv', k).onclick = function () { sadeceArsiv = !sadeceArsiv; ciz(); };
     yukle();
   }
   function mesajDetay(id) {

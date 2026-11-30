@@ -7,6 +7,7 @@ import { yonetimApi } from './yonetim.js';
 import { db, ayarlar, simdi, kes, str } from './db.js';
 import { anlikBildir, baslikCoz } from './bildirim.js';
 import { json } from './yardim.js';
+import { medyaTablo } from './medya.js';
 
 async function gorselSun(req, env, yol) {
   const m = yol.match(/^\/yuklemeler\/(logo|model|site)\/([a-z0-9-]+)\.(png|jpg|webp)$/);
@@ -25,7 +26,7 @@ const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods
 async function reklamMedya(req, env, yol) {
   if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
   const D = await db(env);
-  await D.prepare('CREATE TABLE IF NOT EXISTS reklam_medya (ad TEXT PRIMARY KEY, mime TEXT, veri BLOB, tarih TEXT)').run();
+  await medyaTablo(D);
   if (req.method === 'POST') {
     let g; try { g = JSON.parse(await req.text()); } catch { return new Response(JSON.stringify({ hata: 'geçersiz' }), { status: 400, headers: CORS }); }
     const k = await D.prepare("SELECT v FROM ayarlar WHERE k = '_medya_anahtar'").first();
@@ -33,12 +34,13 @@ async function reklamMedya(req, env, yol) {
     const ad = str(g.ad).toLowerCase().replace(/[^a-z0-9.-]/g, '-').slice(0, 80);
     const bin = Uint8Array.from(atob(str(g.veri).replace(/^data:[^,]+,/, '')), (c) => c.charCodeAt(0));
     if (!ad || bin.length < 100 || bin.length > 1900000) return new Response(JSON.stringify({ hata: 'boyut/ad' }), { status: 400, headers: CORS });
-    await D.prepare('INSERT OR REPLACE INTO reklam_medya(ad, mime, veri, tarih) VALUES(?, ?, ?, ?)').bind(ad, str(g.mime) || 'image/jpeg', bin, simdi()).run();
+    await D.prepare("INSERT INTO reklam_medya(ad, mime, veri, tarih, aciklama, onay, arsiv) VALUES(?, ?, ?, ?, ?, 'bekliyor', 0) ON CONFLICT(ad) DO UPDATE SET mime = excluded.mime, veri = excluded.veri, tarih = excluded.tarih, aciklama = CASE WHEN excluded.aciklama <> '' THEN excluded.aciklama ELSE reklam_medya.aciklama END, onay = 'bekliyor'")
+      .bind(ad, str(g.mime) || 'image/jpeg', bin, simdi(), str(g.aciklama).slice(0, 300)).run();
     return new Response(JSON.stringify({ ok: 1, ad, boyut: bin.length, url: '/reklam-medya/' + ad }), { headers: { ...CORS, 'Content-Type': 'application/json' } });
   }
   const ad = decodeURIComponent(yol.slice('/reklam-medya/'.length));
   if (!ad) {
-    const { results } = await D.prepare('SELECT ad, mime, length(veri) boyut, tarih FROM reklam_medya ORDER BY tarih DESC').all();
+    const { results } = await D.prepare('SELECT ad, mime, length(veri) boyut, tarih, onay FROM reklam_medya ORDER BY tarih DESC').all();
     return new Response(JSON.stringify(results), { headers: { ...CORS, 'Content-Type': 'application/json' } });
   }
   const m = await D.prepare('SELECT mime, veri FROM reklam_medya WHERE ad = ?').bind(ad).first();
