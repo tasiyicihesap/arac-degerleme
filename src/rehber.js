@@ -2,6 +2,50 @@
 // Her yazı: slug, baslik, aciklama, ozet, tarih, govde (HTML), sss
 export const YAZILAR = [
   {
+    slug: 'aracinin-fotograflarini-nasil-cekmelisin',
+    baslik: 'Aracını Satarken Fotoğraflarını Nasıl Çekmelisin? 7 Pratik İpucu',
+    aciklama: 'Aracını satarken doğru fotoğraf çekmenin yolları: ışık, açı, temizlik, iç mekân ve kusurları dürüstçe göstermek. Daha doğru teklif ve hızlı satış için rehber.',
+    ozet: 'Işıktan açıya, temizlikten kusurların gösterilmesine kadar aracını en doğru şekilde fotoğraflaman için pratik bir rehber.',
+    tarih: '2026-12-01',
+    govde: `
+<p>Aracını satarken alıcının onunla ilk tanıştığı yer çoğu zaman bir fotoğraftır. İlan verirken de, bir galeriden ön teklif isterken de gönderdiğin kareler, aracın hakkında verilecek ilk kararı belirler. Bulanık, karanlık ya da eksik fotoğraflar akla soru getirir; soru işareti de genellikle pazarlıkta senin aleyhine çalışır. İyi haber şu: Bunun için profesyonel bir fotoğraf makinesine ihtiyacın yok. Bir cep telefonu, biraz zaman ve aşağıdaki ipuçları yeterli.</p>
+<h2>1. Önce aracı temizle</h2>
+<p>Fotoğraf, aracın o anki hâlini olduğu gibi yansıtır. Dış yıkama, jantların ve camların silinmesi, iç tarafta süpürge ve torpido ile kapı ceplerindeki eşyaların boşaltılması birkaç saatini alır ama fotoğraflarda büyük fark yaratır. Paspasları silkelemek, koltuk üzerindeki kılıf ya da örtüleri kaldırmak ve aracın kokusunu tazelemek de inceleme günü için iyi bir hazırlıktır.</p>
+<p>Ağır cila ya da kusurları kapatmaya yönelik işlemlere gerek yok; amaç aracı olduğundan farklı göstermek değil, temiz ve bakımlı hâliyle göstermektir.</p>
+<h2>2. Doğru ışığı ve zamanı seç</h2>
+<p>En iyi sonuç genellikle bulutlu bir günde ya da güneşin alçak olduğu sabah ve akşamüstü saatlerinde alınır. Öğle güneşi kaportada sert parlamalar ve koyu gölgeler oluşturur; rengi olduğundan farklı gösterebilir. Gece ya da kapalı otoparkta çekilen fotoğraflar ise çoğu zaman bulanık ve gürültülü çıkar.</p>
+<p>Güneş arkandayken, aracın gövdesine düz ve dengeli bir ışık düşecek şekilde konumlan. Kendi gölgenin kareye girmemesine de dikkat et.</p>
+<h2>3. Sade bir arka plan bul</h2>
+<p>Aracın arkasında başka araçlar, çöp kutuları ya da kalabalık bir sokak olması, gözün araçtan uzaklaşmasına neden olur. Açık bir alan, boş bir otopark köşesi ya da düz bir duvar önü yeterlidir. Aracın tamamen kareye sığması ve etrafında biraz boşluk kalması fotoğrafı daha düzenli gösterir.</p>
+<p>Plakayı göstermek isteyip istemediğine önceden karar ver. İlanda paylaşacaksan plakayı kapatmayı tercih edebilirsin; bir galeriye ön teklif için gönderiyorsan aracın doğru tanınması için plakanın görünmesi işini kolaylaştırır.</p>
+<h2>4. Dış çekimde açıları tamamla</h2>
+<p>Alıcının aracın her yüzünü görebilmesi için şu kareleri çekmeni öneririz:</p>
+<ul>
+<li>Ön çapraz (sol ve sağ ön köşeden, aracın hem önü hem yanı görünecek şekilde)</li>
+<li>Arka çapraz (sol ve sağ arka köşeden)</li>
+<li>Tam yan görünüm (her iki taraftan)</li>
+<li>Tam ön ve tam arka</li>
+<li>Jantlar ve lastik dişleri (yakın plan)</li>
+</ul>
+<p>Telefonu yaklaşık bel hizasında tut; çok yukarıdan ya da çok aşağıdan çekilen kareler aracın oranlarını bozabilir. Geniş açı modunu yakın mesafede kullanmak da kaportayı olduğundan farklı gösterebilir, bu yüzden birkaç adım geri çekilip normal çekim modunu kullanmak daha doğrudur.</p>
+<h2>5. İç mekânı ve önemli detayları unutma</h2>
+<p>Alıcılar iç mekâna en az dış görünüş kadar önem verir. Sürücü koltuğu ve ön konsol, arka koltuklar, bagaj, tavan döşemesi ve direksiyonun durumu mutlaka görünmeli. Kontağı açıp gösterge panelinde kilometrenin okunduğu ve uyarı ışığı yanmadığını gösteren bir kare de güven verir.</p>
+<p>Motor bölümünün temiz bir fotoğrafı, yedek anahtar, servis kayıtları ya da bakım faturaları gibi belgelerin bir arada çekildiği bir kare, aracın bakımlı olduğunu anlatmanın en kısa yoludur.</p>
+<h2>6. Kusurları gizleme, net göster</h2>
+<p>Çizik, göçük, taş izi ya da koltukta bir yıpranma varsa bunu ayrı ve yakın bir kareyle göstermek ilk bakışta ters gibi gelebilir. Oysa kusurlar inceleme sırasında zaten ortaya çıkar. Fotoğraflarda görünmeyen bir kusurun yerinde fark edilmesi, alıcıda "başka neler var?" sorusunu doğurur ve pazarlığı zorlaştırır.</p>
+<p>Kusuru baştan dürüstçe göstermek ise hem güven yaratır hem de alacağın teklifin incelemeden sonra büyük ölçüde değişmemesini sağlar. Bu, özellikle galeriden ön teklif alırken önemlidir: Fotoğraflar ne kadar gerçekçiyse, ön teklif son teklife o kadar yakın olur.</p>
+<h2>7. Fotoğrafları düzenle ama değiştirme</h2>
+<p>Çok sayıda kare çektikten sonra en net olanları seç; bulanık ya da birbirinin tekrarı olan fotoğrafları ele. Hafif bir parlaklık ayarı kabul edilebilir, ancak renk değiştiren filtreler, kusurları silen rötuşlar ya da aracın rengini olduğundan farklı gösteren efektler kullanma. Yerinde görülen araç fotoğraftakinden farklıysa kazandığın ilgi, kaybettiğin güvenle birlikte gider.</p>
+<p>Fotoğrafları mantıklı bir sırayla paylaşmak da işe yarar: önce dış çapraz görünüm, ardından diğer dış açılar, iç mekân, detaylar ve son olarak kusurlar.</p>
+<h2>8. OTOKABUL'a fotoğraf göndermek</h2>
+<p>OTOKABUL'da ön teklifimizi, kendi geliştirdiğimiz fiyatlama sistemiyle aracının modeli, yılı, kilometresi ve durumu üzerinden hazırlıyoruz. Gönderdiğin fotoğraflar, aracının durumunu daha doğru anlamamıza ve sana gerçekçi bir ön teklif sunmamıza yardımcı olur. Sonrasında aracını yerinde inceliyor, sonucu seninle açıkça paylaşıyoruz. Kredili veya rehinli araç almadığımızı da baştan belirtelim; bu tür bir kayıt varsa önce kapatılması gerekir.</p>
+<p>Fotoğraflarını çektiysen bir sonraki adım kolay: Ücretsiz ön teklifini hemen al, aracının bugün ne ettiğini gör. Teklif almak seni hiçbir şeye bağlamaz.</p>`,
+    sss: [
+      ['Araç fotoğrafı çekmek için hangi saat daha uygun?', 'Bulutlu günler ya da güneşin alçak olduğu sabah ve akşamüstü saatleri en dengeli ışığı verir. Öğle güneşi parlama ve sert gölge yapar, gece çekimleri ise genellikle bulanık çıkar.'],
+      ['Aracın kusurlarını fotoğraflarda göstermeli miyim?', 'Evet. Kusurlar inceleme sırasında zaten ortaya çıkar; baştan göstermek güven yaratır ve ön teklifin incelemeden sonra büyük ölçüde değişmemesini sağlar.'],
+    ],
+  },
+  {
     slug: 'galeriye-satis-mi-ilana-satis-mi',
     baslik: 'Aracını Galeriye mi Satmalısın, İlanla mı? Artıları ve Eksileri',
     aciklama: 'Aracını galeriye satmak ile ilan verip kendin satmak arasındaki farklar: fiyat, süre, güvenlik, zahmet ve ödeme. Hangi yolun sana uygun olduğunu bu rehberle seç.',
