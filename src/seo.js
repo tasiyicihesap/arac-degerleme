@@ -4,6 +4,8 @@ import { gorselSlug, int, str, buYil } from './db.js';
 import { mtvSayfaGovde, MTV_YIL } from './hesap.js';
 import { ARACLAR, ARAC_SLUGLAR, aracSayfaVeri, aracGovde, hesaplamalarGovde, reklamUst, reklamKart, digerleri } from './araclar.js';
 import { YAZILAR } from './rehber.js';
+import { ayarlar } from './db.js';
+import { ilListesi, hubGovde, ilGovde, ilceGovde, ILCE_BUL, IST_ILCELER, slugla } from './sehir.js';
 
 const SITE = 'https://otokabul.com.tr';
 const SURE = 86400;
@@ -68,7 +70,7 @@ function sayfa({ baslik, aciklama, yol, kirinti, govde, ekLd = [] }) {
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1b2d'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23ff5a1f'%3EO%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=1117zk"><link rel="stylesheet" href="/assets/anasayfa.css?v=1120a"><link rel="stylesheet" href="/assets/rehber.css?v=1117zk">
+<link rel="stylesheet" href="/assets/site.css?v=1117zk"><link rel="stylesheet" href="/assets/anasayfa.css?v=1120a"><link rel="stylesheet" href="/assets/rehber.css?v=1202a">
 ${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body class="ana rehber">
@@ -82,7 +84,7 @@ ${govde}
 </main>
 <footer class="alt-bilgi"><div class="kap alt-kolonlar">
   <div class="ak-marka"><a class="logo" href="/"><span class="logo-a">OTO</span><span class="logo-b">KABUL</span><span class="logo-c">.COM.TR</span></a><p>Aracını galeriye götürmeden, ilan vermeden; güncel piyasa fiyatıyla ve aynı gün ödemeyle sat.</p></div>
-  <div><h4>Hizmetlerimiz</h4><a href="/#degerle">Aracını sat</a><a href="/#degerle">Ücretsiz ön teklif</a><a href="/#nasil">Ücretsiz ekspertiz</a></div>
+  <div><h4>Hizmetlerimiz</h4><a href="/#degerle">Aracını sat</a><a href="/aracimi-sat/">Hizmet bölgeleri</a><a href="/aracimi-sat/istanbul/">İstanbul\'da aracını sat</a><a href="/#degerle">Ücretsiz ön teklif</a><a href="/#nasil">Ücretsiz ekspertiz</a></div>
   <div><h4>Rehber</h4><a href="/rehber/">Araç satış rehberi</a><a href="/arac-degerleme/">Marka marka araç değerleme</a><a href="/#fiyat">Fiyat nasıl belirleniyor?</a><a href="/#sss">Sık sorulanlar</a></div>
   <div><h4>Hesaplamalar</h4>${ARACLAR.slice(0, 6).map((a) => `<a href="/${a.slug}/">${h(a.ad)}</a>`).join('')}<a href="/hesaplamalar/">Tüm hesaplamalar →</a></div>
   <div><h4>İletişim</h4><a href="tel:${ILETISIM.telLink}">☎ ${ILETISIM.tel}</a><a href="https://wa.me/${ILETISIM.wa}" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:${ILETISIM.eposta}">${ILETISIM.eposta}</a><span>${ILETISIM.adres}</span></div>
@@ -235,12 +237,28 @@ function gizlilikSayfa() {
   return sayfa({ baslik: 'Gizlilik, KVKK ve Çerez Politikası | OTOKABUL', aciklama: 'OTOKABUL kişisel verilerini KVKK\'ya uygun işler: hangi veriler, hangi amaçla, kimlere aktarılır, çerezler ve hakların.', yol: '/gizlilik/', kirinti: [['Ana sayfa', '/'], ['Gizlilik', '/gizlilik/']], govde });
 }
 
-function siteHaritasi(v) {
+// yerel sayfa: sehir.js'ten gelen veriyi ortak şablona yerleştirir
+function yerelSayfa(o, yol, kirinti) {
+  const servis = { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'İkinci el araç alımı', name: o.h1, description: o.aciklama, url: SITE + yol,
+    provider: { '@type': 'AutoDealer', '@id': SITE + '/#isletme', name: 'OTOKABUL', telephone: '+90 541 867 34 78', url: SITE + '/',
+      address: { '@type': 'PostalAddress', streetAddress: 'Yukarı Dudullu Mah. Göztepe Cad. No: 55-61A', addressLocality: 'Ümraniye', addressRegion: 'İstanbul', addressCountry: 'TR' } },
+    areaServed: o.alan ? { '@type': 'Place', name: o.alan } : undefined,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'TRY', description: 'Ücretsiz ön teklif ve ücretsiz ekspertiz' } };
+  const govde = `<section class="rh-bas"><h1>${h(o.h1)}</h1></section>
+${o.govde}
+${cta('Aracının değerini hemen öğren', '/#degerle')}
+${faqHtml(o.sss)}`;
+  return sayfa({ baslik: o.baslik, aciklama: o.aciklama, yol, kirinti, govde, ekLd: [servis, faqLd(o.sss)] });
+}
+
+function siteHaritasi(v, iller) {
   const bugun = new Date().toISOString().slice(0, 10);
   const u = [[SITE + '/', '1.0'], [SITE + '/arac-degerleme/', '0.8']];
   u.push([SITE + '/hesaplamalar/', '0.8']); for (const a of ARACLAR) u.push([`${SITE}/${a.slug}/`, '0.7']);
   u.push([SITE + '/gizlilik/', '0.3']);
   u.push([SITE + '/rehber/', '0.7']); for (const y of YAZILAR) u.push([`${SITE}/rehber/${y.slug}/`, '0.7']);
+  u.push([SITE + '/aracimi-sat/', '0.9']); for (const il of (iller || [])) u.push([`${SITE}/aracimi-sat/${il.slug}/`, il.slug === 'istanbul' ? '0.9' : '0.8']);
+  for (const i of IST_ILCELER) u.push([`${SITE}/aracimi-sat/istanbul/${slugla(i)}/`, '0.8']);
   for (const m of v) { u.push([`${SITE}/arac-degerleme/${m.slug}/`, '0.7']); for (const x of m.liste) u.push([`${SITE}/arac-degerleme/${m.slug}/${x.slug}/`, '0.6']); }
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${u.map(([l, p]) => `<url><loc>${l}</loc><lastmod>${bugun}</lastmod><priority>${p}</priority></url>`).join('\n')}\n</urlset>\n`;
 }
@@ -251,9 +269,9 @@ export async function seoSayfa(req, env, ctx, dbAl, yol) {
   const url = new URL(req.url);
   // sonda / olmayan adresleri tek biçime getir
   const aracYol = (y) => y === '/hesaplamalar' || y === '/gizlilik' || ARAC_SLUGLAR.includes(y.replace(/^\/|\/$/g, ''));
-  if ((yol.startsWith('/arac-degerleme') || yol.startsWith('/rehber') || aracYol(yol)) && !yol.endsWith('/')) return Response.redirect(url.origin + yol + '/' + url.search, 301);
+  if ((yol.startsWith('/arac-degerleme') || yol.startsWith('/rehber') || yol.startsWith('/aracimi-sat') || aracYol(yol)) && !yol.endsWith('/')) return Response.redirect(url.origin + yol + '/' + url.search, 301);
   if (yol.startsWith('/noter-masrafi-hesaplama')) return Response.redirect(url.origin + '/', 301); // sayfa kaldırıldı
-  const anahtar = SITE + yol + '?s=19'; // sürüm: içerik değişince artır
+  const anahtar = SITE + yol + '?s=20'; // sürüm: içerik değişince artır
   const cache = typeof caches !== 'undefined' ? caches.default : null;
   if (cache) { try { const c = await cache.match(anahtar); if (c) return c; } catch (e) {} }
   let govde, tur = 'text/html; charset=utf-8';
@@ -267,10 +285,25 @@ export async function seoSayfa(req, env, ctx, dbAl, yol) {
     if (p.length === 1) govde = rehberListe();
     else { const y = p.length === 2 && YAZILAR.find((x) => x.slug === p[1]); if (!y) return bulunamadi(); govde = rehberYazi(y); }
   }
+  // yerel sayfalar: iller paneldeki "hizmet illeri" ayarından
+  if (!govde && yol.startsWith('/aracimi-sat/')) {
+    const D0 = await dbAl(); const A = await ayarlar(D0);
+    const iller = ilListesi(String(A.hizmet_illeri || '').split(',').map((x) => x.trim()).filter(Boolean));
+    const p = yol.split('/').filter(Boolean);
+    const kHub = ['Hizmet bölgeleri', '/aracimi-sat/'];
+    if (p.length === 1) govde = yerelSayfa(hubGovde(iller, h), yol, [['Ana sayfa', '/'], kHub]);
+    else {
+      const il = iller.find((x) => x.slug === p[1]);
+      if (!il) return bulunamadi();
+      if (p.length === 2) govde = yerelSayfa(ilGovde(il, iller, h), yol, [['Ana sayfa', '/'], kHub, [il.ad, `/aracimi-sat/${il.slug}/`]]);
+      else if (p.length === 3 && il.slug === 'istanbul') { const ilce = ILCE_BUL(p[2]); if (!ilce) return bulunamadi(); govde = yerelSayfa(ilceGovde(ilce, h), yol, [['Ana sayfa', '/'], kHub, ['İstanbul', '/aracimi-sat/istanbul/'], [ilce, yol]]); }
+      else return bulunamadi();
+    }
+  }
   const D = govde ? null : await dbAl();
   const v = govde ? null : await liste(D);
-  if (govde) { /* rehber */ }
-  else if (yol === '/sitemap.xml') { govde = siteHaritasi(v); tur = 'application/xml; charset=utf-8'; }
+  if (govde) { /* rehber / yerel */ }
+  else if (yol === '/sitemap.xml') { const A = await ayarlar(D); govde = siteHaritasi(v, ilListesi(String(A.hizmet_illeri || '').split(',').map((x) => x.trim()).filter(Boolean))); tur = 'application/xml; charset=utf-8'; }
   else {
     const p = yol.split('/').filter(Boolean); // ['arac-degerleme', marka?, model?]
     if (p.length === 1) govde = anaSayfa(v);

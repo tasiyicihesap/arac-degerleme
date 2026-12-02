@@ -96,3 +96,16 @@
 .hs-diger-iz a span{font-size:22px}.hs-diger-iz a b{font:800 15px Manrope,sans-serif;color:#0f1b2d}.hs-diger-iz a small{color:#64748b;font-size:12.5px}
 .hs-diger-iz a.hs-diger-robot{background:#0f1b2d;border-color:#0f1b2d}.hs-diger-robot b{color:#ffd400!important}.hs-diger-robot small{color:#cbd5e1!important}
 @media (max-width:640px){.hs-reklam-ust{flex-wrap:wrap}.hs-reklam-ust .hr-btn{margin-left:0;width:100%;text-align:center}.hs-reklam-kart{flex-direction:column;align-items:stretch;padding:22px}.hk-btn{text-align:center}}
+/* yerel sayfalar (/aracimi-sat/) */
+.rh-giris{font-size:17px;line-height:1.7;color:#334155;max-width:860px}
+.rh-rozet{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:18px 0 26px}
+.rh-rozet li{background:#fff4ee;color:#b33a0c;border:1px solid #ffd9c7;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px}
+.rh-etiketler{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.rh-etiketler a{background:#fff;border:1px solid #e2ddd2;border-radius:10px;padding:8px 13px;text-decoration:none;color:var(--murekkep);font-weight:600;font-size:14px}
+.rh-etiketler a:hover{border-color:var(--vurgu);color:var(--vurgu)}
+.rh-adimlar{counter-reset:a;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:12px 0 26px}
+.rh-adimlar li{counter-increment:a;background:#fff;border:1px solid #ece8df;border-radius:14px;padding:16px 16px 16px 56px;position:relative}
+.rh-adimlar li::before{content:counter(a);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--vurgu);color:#fff;font-weight:800;display:grid;place-items:center}
+.rh-adimlar b{display:block;color:var(--murekkep);margin-bottom:4px}
+.rh-adimlar span{font-size:14px;color:#64748b;line-height:1.55}
+.rh-liste{line-height:1.7;color:#334155;padding-left:20px}
