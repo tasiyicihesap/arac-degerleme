@@ -67,7 +67,10 @@ function sayfa({ baslik, aciklama, yol, kirinti, govde, ekLd = [] }) {
 <meta property="og:title" content="${h(baslik)}"><meta property="og:description" content="${h(aciklama)}"><meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}/assets/paylasim.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f1b2d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1b2d'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23ff5a1f'%3EO%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=1117zk"><link rel="stylesheet" href="/assets/anasayfa.css?v=1120a"><link rel="stylesheet" href="/assets/rehber.css?v=1202a">
@@ -271,7 +274,7 @@ export async function seoSayfa(req, env, ctx, dbAl, yol) {
   const aracYol = (y) => y === '/hesaplamalar' || y === '/gizlilik' || ARAC_SLUGLAR.includes(y.replace(/^\/|\/$/g, ''));
   if ((yol.startsWith('/arac-degerleme') || yol.startsWith('/rehber') || yol.startsWith('/aracimi-sat') || aracYol(yol)) && !yol.endsWith('/')) return Response.redirect(url.origin + yol + '/' + url.search, 301);
   if (yol.startsWith('/noter-masrafi-hesaplama')) return Response.redirect(url.origin + '/', 301); // sayfa kaldırıldı
-  const anahtar = SITE + yol + '?s=20'; // sürüm: içerik değişince artır
+  const anahtar = SITE + yol + '?s=21'; // sürüm: içerik değişince artır
   const cache = typeof caches !== 'undefined' ? caches.default : null;
   if (cache) { try { const c = await cache.match(anahtar); if (c) return c; } catch (e) {} }
   let govde, tur = 'text/html; charset=utf-8';
