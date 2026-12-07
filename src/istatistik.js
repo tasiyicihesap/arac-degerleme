@@ -4,6 +4,7 @@ import { simdi, int, str, kes } from './db.js';
 import { json } from './yardim.js';
 
 const BOT = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|whatsapp|telegram|curl|wget|python|axios|node-fetch|monitor|pingdom|uptime/i;
+const VERI_MERKEZI = /amazon|aws|google cloud|google llc|microsoft|azure|digitalocean|ovh|hetzner|linode|akamai|oracle|alibaba|tencent|contabo|vultr|scaleway|leaseweb|choopa|m247|datacamp/i;
 
 function cihazBul(ua, w) {
   if (/iPad|Tablet|SM-T|Tab\b/i.test(ua)) return 'Tablet';
@@ -71,6 +72,8 @@ export async function izKaydet(req, env, ctx, D) {
   const v = kes(str(g.v).replace(/[^a-z0-9]/gi, ''), 32), s = kes(str(g.s).replace(/[^a-z0-9]/gi, ''), 32);
   if (!v || !s) return bos;
   const cf = req.cf || {};
+  // veri merkezi botları: bulut sağlayıcı ağından gelen ya da yurt dışından masaüstü Linux trafiği sayılmaz
+  if (VERI_MERKEZI.test(str(cf.asOrganization)) || (str(cf.country) !== 'TR' && sistemBul(ua) === 'Linux')) return bos;
   const ref = str(g.r);
   const ilk = g.i ? 1 : 0;
   const kaynak = ilk ? kaynakBul(ref, g.u, g.g, g.f, ua) : '';
