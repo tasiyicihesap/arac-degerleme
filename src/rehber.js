@@ -2,6 +2,47 @@
 // Her yazı: slug, baslik, aciklama, ozet, tarih, govde (HTML), sss
 export const YAZILAR = [
   {
+    slug: 'takas-mi-ayri-satis-mi',
+    baslik: 'Aracını Takasa mı Vermelisin, Ayrı mı Satmalısın? Karar Rehberi',
+    aciklama: 'Yeni araç alırken eskisini takasa vermek ile ayrı satmak arasındaki farklar: şeffaflık, pazarlık gücü, süre ve zahmet. Doğru kararı vermen için pratik rehber.',
+    ozet: 'Yeni araç alırken eski aracını takasa vermekle ayrı satmak arasındaki farkları şeffaflık, pazarlık ve süre açısından karşılaştıran rehber.',
+    tarih: '2026-12-08',
+    govde: `
+<p>Yeni bir araca geçmeye karar verdiğinde, eskisiyle ne yapacağın da kararın önemli bir parçasıdır. En sık iki yol konuşulur: Eski aracını yeni aracı aldığın yere takasa vermek ya da önce eski aracını ayrı olarak satıp yeni aracını sonra almak. Takas kulağa pratik gelir; tek yerde, tek seferde iş biter. Ayrı satış ise biraz daha planlama ister ama çoğu zaman rakamları daha net görmeni sağlar. Bu yazıda iki yolu, OTOKABUL olarak satıcılarla yaptığımız görüşmelerden edindiğimiz deneyimle, dürüstçe karşılaştırıyoruz.</p>
+<h2>1. Takasın asıl çekiciliği: Kolaylık</h2>
+<p>Takasın en büyük avantajı zahmetsiz olmasıdır. Aracını götürürsün, yenisini alırsın; arada aracı satmak için ilan vermen, alıcı beklemen ya da bir süre araçsız kalman gerekmez. Ödeme farkı tek bir işlemde konuşulur ve gün sonunda yeni aracınla eve dönersin. Zamanı kısıtlı olanlar ve bu süreçle hiç uğraşmak istemeyenler için bu kolaylığın gerçek bir değeri vardır.</p>
+<h2>2. Takasın gizli tarafı: Rakamların birbirine karışması</h2>
+<p>Takasta iki ayrı pazarlık aynı masada yapılır: Yeni aracın fiyatı ve eski aracının değeri. Bu iki rakam tek bir "ödeyeceğin fark" tutarında birleştiğinde, hangisinde ne kadar avantaj sağladığını görmek zorlaşır. Eski aracına yüksek bir değer biçilmiş gibi görünürken yeni aracın fiyatında beklediğin esneklik olmayabilir; ya da tam tersi.</p>
+<p>Bu her takasta kötü bir anlaşma yapıldığı anlamına gelmez. Ancak karşılaştırma yapabilmen için iki rakamı ayrı ayrı bilmen gerekir: "Yeni araç kaça, benim aracım kaça?" Bu soruların net cevabı yoksa, anlaşmanın iyi olup olmadığını anlaman da zorlaşır.</p>
+<h2>3. Ayrı satışın avantajı: Şeffaflık ve pazarlık gücü</h2>
+<p>Eski aracını önce ayrı olarak sattığında, eline geçecek tutarı kesin olarak bilirsin. Yeni aracı alırken de yalnızca tek bir rakam üzerinde pazarlık yaparsın. Bu, kararlarını daha sakin ve daha bilinçli vermeni sağlar.</p>
+<p>Ayrıca yeni araç için tek bir satıcıya bağlı kalmazsın. Takasta eski aracını kabul eden yerden almak zorunda hissedebilirsin; ayrı satışta ise yeni aracını istediğin yerden, istediğin zaman seçebilirsin.</p>
+<h2>4. Ayrı satışın zorluğu: Zamanlama</h2>
+<p>Ayrı satışın en çok düşünülmesi gereken yanı zamanlamadır. Eski aracını yeni aracını bulmadan çok önce satarsan bir süre araçsız kalabilirsin. Yeni aracı önce alırsan da bir süre iki aracın masrafını birden taşıman gerekebilir.</p>
+<p>Bunu yönetmenin yolu planlamaktır. Önce eski aracının bugünkü değerini öğren, yeni araç için bütçeni buna göre belirle ve satışın ne zaman yapılacağını yeni aracın teslim tarihine göre ayarla. Teklif alırken teslim için ne kadar esneklik tanındığını sormak da işini kolaylaştırır.</p>
+<h2>5. Aracının durumu kararı nasıl etkiler?</h2>
+<p>Aracının durumu da hangi yolun daha mantıklı olduğunu etkileyebilir. Bakımlı, temiz geçmişli ve aranan bir modelse, ayrı satışta değerini daha kolay ortaya koyabilirsin. Boyası, değişeni ya da hasar kaydı olan, kilometresi yüksek bir araçta ise asıl önemli olan, değerin ekspertiz sonucuna göre açık ve gerekçeli biçimde belirlenmesidir.</p>
+<p>Hangi yolu seçersen seç, kusurları baştan dürüstçe paylaşmak, aldığın teklifin inceleme sonrasında büyük ölçüde değişmemesini sağlar.</p>
+<h2>6. Karar vermeden önce sorman gereken sorular</h2>
+<ul>
+<li>Eski aracımın bugünkü değeri tek başına ne kadar?</li>
+<li>Yeni aracın fiyatı, takas olmadan da aynı mı?</li>
+<li>Takas teklifinde iki rakamı ayrı ayrı görebiliyor muyum?</li>
+<li>Bir süre araçsız kalmak ya da iki aracı birden taşımak benim için sorun olur mu?</li>
+<li>Bu süreçle uğraşmaya ne kadar vaktim var?</li>
+</ul>
+<p>Bu soruların cevapları netleştiğinde, hangi yolun sana daha uygun olduğu genellikle kendiliğinden ortaya çıkar.</p>
+<h2>7. Her iki durumda da işine yarayacak adım: Referans bir rakam</h2>
+<p>Takasa vermeyi düşünüyor olsan bile, eski aracın için bağımsız bir teklif almak sana güçlü bir referans verir. Takas masasında aracına biçilen değeri bu rakamla karşılaştırabilir, anlaşmanın sana gerçekten avantaj sağlayıp sağlamadığını görebilirsin. Ayrı satmaya karar verirsen de bu teklif zaten elinde hazır bir seçenektir.</p>
+<h2>8. OTOKABUL ile ayrı satış nasıl ilerler?</h2>
+<p>OTOKABUL'da teklifimizi kendi geliştirdiğimiz fiyatlama sistemiyle, aracının modeli, yılı, kilometresi ve durumu üzerinden hazırlıyoruz. Önce sana ücretsiz bir ön teklif sunuyoruz; uygun bulursan aracını inceliyor, sonucu seninle açıkça paylaşıyoruz. Anlaşırsak satışı tamamlıyor, yeni aracını dilediğin yerden almakta özgür bırakıyoruz. Kredili veya rehinli araç almadığımızı da baştan belirtelim; aracında böyle bir kayıt varsa önce kapatılması gerekir.</p>
+<p>Takas mı, ayrı satış mı henüz karar vermediysen, ilk adım kolay: Ücretsiz ön teklifini şimdi al, aracının bugün tek başına ne ettiğini gör. Teklif almak seni hiçbir şeye bağlamaz.</p>`,
+    sss: [
+      ['Takas mı daha avantajlı, ayrı satış mı?', 'Herkes için tek doğru yok. Takas zaman ve zahmet kazandırır; ayrı satış ise rakamları net görmeni ve yeni aracı istediğin yerden almanı sağlar. Karar vermeden önce eski aracın için bağımsız bir teklif almak karşılaştırmayı kolaylaştırır.'],
+      ["Takasa vermeyi düşünsem de OTOKABUL'dan teklif almalı mıyım?", 'Evet, işine yarar. OTOKABUL ön teklifi ücretsizdir ve seni satışa bağlamaz; takas masasında aracına biçilen değeri bu rakamla karşılaştırabilirsin.'],
+    ],
+  },
+  {
     slug: 'aracinin-fotograflarini-nasil-cekmelisin',
     baslik: 'Aracını Satarken Fotoğraflarını Nasıl Çekmelisin? 7 Pratik İpucu',
     aciklama: 'Aracını satarken doğru fotoğraf çekmenin yolları: ışık, açı, temizlik, iç mekân ve kusurları dürüstçe göstermek. Daha doğru teklif ve hızlı satış için rehber.',
